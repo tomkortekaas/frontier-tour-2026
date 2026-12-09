@@ -58,7 +58,12 @@ function timing(){
  const next=after?[]:plan.filter(s=>s.type!=='Vrij'&&(date<'2026-12-10'||s.start>time));
  return {date,time,m,before,after,active:chosen.length?chosen:active,next:next.filter(s=>s.start===next[0]?.start)};
 }
-function altList(items){return items.map(s=>`<div class="item"><small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3><button data-alt="${s.id}" aria-pressed="${state.selected.includes(s.id)}">${state.selected.includes(s.id)?'Verwijderen uit programma':'Toevoegen aan programma'}</button>${conflict(s)}</div>`).join('')}
+function sessionBackground(s){
+ if(!s.about)return '';
+ const people=s.speakers.map(p=>`<li><strong>${esc(p.name)}</strong>${p.org?' · '+esc(p.org):''}</li>`).join('');
+ return `<details class="session-background" data-background="${s.id}"><summary>Inhoud en sprekers</summary><p>${esc(s.about)}</p><b>${s.stream?'Sprekers op de Mainstage':s.speakers.length===1?'Spreker':'Sprekers'}</b><ul>${people}</ul></details>`;
+}
+function altList(items){return items.map(s=>`<div class="item"><small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${sessionBackground(s)}<button data-alt="${s.id}" aria-pressed="${state.selected.includes(s.id)}">${state.selected.includes(s.id)?'Verwijderen uit programma':'Toevoegen aan programma'}</button>${conflict(s)}</div>`).join('')}
 function walkMargin(a,b){
  if(!a.loc||!b.loc||a.loc===b.loc)return 0;
  return a.loc.split(',')[0]===b.loc.split(',')[0]?5:10;
@@ -80,12 +85,12 @@ function choices(s){
   const alt=sessionById.get(id),walk=walkMargin(current,alt);
   const delay=minute(alt.start)-minute(current.start);
   const tight=walk>0&&delay<walk?' Vertrek vóór de start van je geplande sessie om op tijd te zijn.':'';
-  return `<div class="item"><small>${alt.start}–${alt.end} · ${esc(alt.loc)} · ${esc(alt.code)}</small><h3>${esc(alt.title)}</h3><p>${esc(alt.why)}</p>${walk?`<p class="muted">Vanaf ${esc(current.loc)} · circa ${walk} min lopen.${tight}</p>`:''}${conflict(alt,base)}${current.id===id?'<small>In je programma</small>':`<button data-base="${base}" data-follow="${id}">Volg deze sessie</button>`}</div>`;
+  return `<div class="item"><small>${alt.start}–${alt.end} · ${esc(alt.loc)} · ${esc(alt.code)}</small><h3>${esc(alt.title)}</h3><p>${esc(alt.why)}</p>${sessionBackground(alt)}${walk?`<p class="muted">Vanaf ${esc(current.loc)} · circa ${walk} min lopen.${tight}</p>`:''}${conflict(alt,base)}${current.id===id?'<small>In je programma</small>':`<button data-base="${base}" data-follow="${id}">Volg deze sessie</button>`}</div>`;
  }).join('');
  const restore=current.id!==base?`<div class="item"><p>Oorspronkelijk · ${esc(original.title)}</p>${conflict(original,base)}<button data-base="${base}" data-follow="${base}">Terug naar oorspronkelijke sessie</button></div>`:'';
  return `<details data-choices="${base}"><summary>Vol? Bekijk alternatieven</summary>${cards}${restore}</details>`;
 }
-function detail(s){return `<small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.why?`<p>${esc(s.why)}</p><p class="ask"><b>Vraag om te onthouden</b><br>${esc(s.question||groups[s.topic].nl[0])}</p>`:''}${choices(s)}`;}
+function detail(s){return `<small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.why?`<p>${esc(s.why)}</p><p class="ask"><b>Vraag om te onthouden</b><br>${esc(s.question||groups[s.topic].nl[0])}</p>`:''}${sessionBackground(s)}${choices(s)}`;}
 function today(){
  const t=timing(), progress=t.before?0:t.after?480:t.m-540;
  const related=sessions.filter(s=>s.type==='Alternatief'&&!ownerOf(s.id)&&[...t.active,...t.next].some(x=>s.start<x.end&&x.start<s.end));
@@ -96,7 +101,7 @@ function program(){
   const base=ownerOf(s.id)||s.id;
   const color=s.type==='Vrij'?'free':s.type==='Hoofdsessie'?'':'optional';
   const remove=state.selected.includes(s.id)&&!state.swaps[ownerOf(s.id)]?`<button data-alt="${s.id}">Verwijderen uit programma</button>`:'';
-  return `<article data-slot="${base}" class="card slot ${color}"><details class="session-info"><summary><small>${s.start}–${s.end} · ${s.type}</small>${esc(s.title)}</summary><p>${loc(s)} ${s.code?'· '+s.code:''}</p>${s.why?'<p>'+esc(s.why)+'</p>':''}${s.type!=='Vrij'?conflict(s):''}${remove}</details>${choices(s)}</article>`;
+  return `<article data-slot="${base}" class="card slot ${color}"><details class="session-info"><summary><small>${s.start}–${s.end} · ${s.type}</small>${esc(s.title)}</summary><p>${loc(s)} ${s.code?'· '+s.code:''}</p>${s.why?'<p>'+esc(s.why)+'</p>':''}${s.type!=='Vrij'?conflict(s):''}${remove}</details>${sessionBackground(s)}${choices(s)}</article>`;
  });
  const extras=sessions.filter(s=>s.type==='Alternatief'&&(!ownerOf(s.id)||state.selected.includes(s.id)));
  return `<h1>Programma</h1><p class="muted">Donderdag 10 december · 09:00–17:00</p><div class="timeline">${slots.join('')}</div><details id="alternatives"><summary>Overige alternatieve sessies</summary>${altList(extras)}</details>`;
@@ -173,6 +178,7 @@ document.addEventListener('change',async e=>{
  }
 });
 $('#time').disabled=true;render();if(storageError)say('Lokale gegevens konden niet worden gelezen.');
+const disclosureKey=d=>d.dataset.background?'info-'+d.dataset.background:d.dataset.choices||d.querySelector('summary').textContent;
 let previous=timing().time;
-setInterval(()=>{const t=timing().time;if(t!==previous&&tab===0){const open=[...document.querySelectorAll('main details')].filter(d=>d.open).map(d=>d.dataset.choices||d.querySelector('summary').textContent);render();document.querySelectorAll('main details').forEach(d=>d.open=open.includes(d.dataset.choices||d.querySelector('summary').textContent))}previous=t},1000);
+setInterval(()=>{const t=timing().time;if(t!==previous&&tab===0){const open=[...document.querySelectorAll('main details')].filter(d=>d.open).map(d=>disclosureKey(d));render();document.querySelectorAll('main details').forEach(d=>d.open=open.includes(disclosureKey(d)))}previous=t},1000);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#offline').textContent='Offline beschikbaar op dit apparaat.').catch(()=>$('#offline').textContent='Offline-opslag is niet beschikbaar.')}

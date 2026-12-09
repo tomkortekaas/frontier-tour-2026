@@ -17,7 +17,14 @@ const DATA = {
       "type": "Optioneel",
       "code": "LTG116",
       "why": "Europese dataverwerking, datasoevereiniteit, governance en vertrouwelijkheid. Interessant vanwege de veilige inzet van Claude.",
-      "topic": 0
+      "topic": 0,
+      "about": "Welke eisen stel je aan de plek waar data staat en aan wie er toegang toe heeft? Deze sessie behandelt onder meer toegang door de cloudbeheerder, vertrouwelijkheid en continuïteit, en bespreekt hoe Microsoft Sovereign Cloud daarop inspeelt.",
+      "speakers": [
+        {
+          "name": "Pang Ngernsupaluck",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s2",
@@ -36,7 +43,22 @@ const DATA = {
       "type": "Hoofdsessie",
       "code": "KEY100",
       "why": "Nieuwe Microsoft-functionaliteiten, ontwikkelingen na Ignite, AI-transformatie en GitHub.",
-      "topic": 6
+      "topic": 6,
+      "about": "De keynote introduceert een raamwerk voor organisaties die hun manier van werken met AI willen veranderen. De sprekers verbinden de mogelijkheden van AI aan de ambities van de mensen die ermee werken.",
+      "speakers": [
+        {
+          "name": "Kyle Daigle",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Joris Schoonis",
+          "org": "Microsoft Netherlands"
+        },
+        {
+          "name": "Dr. Dimitris Koureas",
+          "org": "Naturalis Biodiversity Center"
+        }
+      ]
     },
     {
       "id": "s4",
@@ -56,7 +78,18 @@ const DATA = {
       "code": "BRK126",
       "why": "Agent 365, observability, governance, security, kostenbeheersing en het maximaliseren van AI-waarde.",
       "topic": 5,
-      "question": "Kunnen we AI-kosten per model, agent en afdeling inzichtelijk maken?"
+      "question": "Kunnen we AI-kosten per model, agent en afdeling inzichtelijk maken?",
+      "about": "Hoe bepaal je wat een AI-investering oplevert als steeds meer teams en agents er gebruik van maken? De sprekers laten zien hoe Agent 365 inzicht geeft in het gebruik van agents en hoe FinOps helpt om uitgaven per workload te plannen en bij te sturen.",
+      "speakers": [
+        {
+          "name": "Mark Chaban",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Matt Taylor",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s6",
@@ -75,7 +108,30 @@ const DATA = {
       "type": "Hoofdsessie",
       "code": "BRK009",
       "why": "Praktijkpanel met ASML, Philips, Accenture en Avanade. Ervaringen met grootschalige adoptie, gebruiksmetingen en business value.",
-      "topic": 2
+      "topic": 2,
+      "about": "Een panel bespreekt wat er na een grootschalige Copilot-uitrol gebeurt. Aan de hand van ervaringen met meer dan 50.000 licenties gaat het over blijvend gebruik, aantoonbare bedrijfswaarde en de volgende stap naar Cowork en agents.",
+      "speakers": [
+        {
+          "name": "Lotte Aal",
+          "org": "Accenture"
+        },
+        {
+          "name": "Gavin Pape",
+          "org": "Accenture"
+        },
+        {
+          "name": "Danny de Vries",
+          "org": "Avanade"
+        },
+        {
+          "name": "Joost Koopmans",
+          "org": "Philips"
+        },
+        {
+          "name": "Monique Van Den Biggelaar",
+          "org": "ASML"
+        }
+      ]
     },
     {
       "id": "s8",
@@ -94,7 +150,14 @@ const DATA = {
       "type": "Hoofdsessie",
       "code": "LTG232",
       "why": "Van idee naar productie met VS Code, GitHub Copilot, Foundry, debugging en deployment.",
-      "topic": 3
+      "topic": 3,
+      "about": "Volg de ontwikkeling van een agent in VS Code, van de eerste implementatie tot foutopsporing en deployment. Je ziet welke rol GitHub Copilot, Microsoft Foundry Skills en de Foundry Toolkit in dat proces spelen.",
+      "speakers": [
+        {
+          "name": "Evi Alvanaki",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s10",
@@ -113,7 +176,14 @@ const DATA = {
       "type": "Hoofdsessie",
       "code": "BRK221",
       "why": "Copilot Chat, Cowork, Copilot Studio en Agent 365. Hoe ontwikkelt de digitale assistent zich naar zelfstandig werkende agents? Let specifiek op Claude-integratie, maar presenteer die niet als gegarandeerd onderdeel van de sessie.",
-      "topic": 0
+      "topic": 0,
+      "about": "Welke taken passen bij een chatassistent en welke kun je verder delegeren? De sessie plaatst Copilot Chat en Cowork op dat spectrum en bespreekt hoe je hun bereik uitbreidt met Copilot Studio en Agent 365.",
+      "speakers": [
+        {
+          "name": "Marco Casalaina",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s12",
@@ -132,7 +202,14 @@ const DATA = {
       "type": "Hoofdsessie",
       "code": "LTG291",
       "why": "Applicaties bouwen met GitHub Copilot en de data ervan op een beheerde manier beschikbaar maken in Microsoft Fabric. Interessant voor vibe coding en productieapplicaties.",
-      "topic": 4
+      "topic": 4,
+      "about": "Wat gebeurt er met de data van een app die je met GitHub Copilot bouwt? De sessie laat zien hoe Rayfin die gegevens in Microsoft Fabric onder beheer brengt en beschikbaar maakt voor analyse.",
+      "speakers": [
+        {
+          "name": "Ramesh Nelluri",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s14",
@@ -150,7 +227,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Ontdek hoe semantische relaties kunnen bijdragen aan betrouwbare antwoorden uit bedrijfsdata.",
-      "topic": 3
+      "topic": 3,
+      "about": "Een planner onderzoekt een voorraadmelding voor een klinische locatie. Je volgt hoe Fabric IQ en Foundry IQ gegevens aan elkaar koppelen en hoe controles en bronverwijzingen het antwoord toetsbaar maken.",
+      "speakers": [
+        {
+          "name": "Zeeshan Ali",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s16",
@@ -161,7 +245,14 @@ const DATA = {
       "type": "Alternatief",
       "why": "Bespreek hoe je agents evalueert en verbetert tijdens de ontwikkeling.",
       "topic": 3,
-      "code": "BRK330-AMS"
+      "code": "BRK330-AMS",
+      "about": "Een reisassistent vormt de praktijkcase. Je ziet hoe je die met GitHub Copilot bouwt en vervolgens met evaluaties in Foundry onderzoekt welke modelkeuzes de verhouding tussen kosten en antwoordkwaliteit verbeteren.",
+      "speakers": [
+        {
+          "name": "Bruno Capuano",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s17",
@@ -172,7 +263,14 @@ const DATA = {
       "type": "Alternatief",
       "why": "Vraag hoe teams de gebruikerservaring van een AI-gesprek meten.",
       "topic": 2,
-      "code": "LTG81-AMS"
+      "code": "LTG81-AMS",
+      "about": "Een lang chatbotgesprek kan betekenen dat iemand betrokken is óf vastloopt. Je ziet hoe je dat onderscheid onderzoekt door berichten te classificeren, gespreksdata in Application Insights op te slaan en de dialoog als boom weer te geven.",
+      "speakers": [
+        {
+          "name": "Katerina Chernevskaya",
+          "org": "KPMG"
+        }
+      ]
     },
     {
       "id": "s18",
@@ -182,7 +280,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Verken de stap van chatbot naar financiële assistent aan de hand van een praktijkvoorbeeld.",
-      "topic": 6
+      "topic": 6,
+      "about": "Rabobank deelt hoe zijn chatbot uitgroeit tot een financiële assistent die ook handelingen uitvoert. Het team bespreekt de databronnen achter de antwoorden, automatische evaluatie en de voortgang van MCP-koppelingen.",
+      "speakers": [
+        {
+          "name": "Derco Zeegers",
+          "org": "Rabobank"
+        }
+      ]
     },
     {
       "id": "s19",
@@ -193,7 +298,18 @@ const DATA = {
       "type": "Alternatief",
       "why": "Bespreek welke beveiligingsmaatregelen passen bij een groeiend AI-landschap.",
       "topic": 1,
-      "code": "BRK250-AMS"
+      "code": "BRK250-AMS",
+      "about": "Naarmate organisaties meer agents inzetten, verandert wat hun beveiligingsteam moet beschermen. De sessie bekijkt twee kanten van die verandering: AI-systemen beveiligen en AI inzetten ter ondersteuning van de verdediging.",
+      "speakers": [
+        {
+          "name": "Aydin Aslaner",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Gijs Fleerakkers",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s20",
@@ -204,7 +320,14 @@ const DATA = {
       "type": "Alternatief",
       "why": "Onderzoek hoe je AI-initiatieven vertaalt naar een uitvoerbaar jaarplan.",
       "topic": 6,
-      "code": "BRK110-AMS"
+      "code": "BRK110-AMS",
+      "about": "Waarom blijven AI-pilots steken? Aan de hand van klantvoorbeelden bespreekt de spreker waar de uitvoering vastliep, wat organisaties hebben aangepast en hoe je de knelpunten in je eigen AI-strategie herkent.",
+      "speakers": [
+        {
+          "name": "Martin Cullen",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s21",
@@ -214,7 +337,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Verzamel voorbeelden waarmee teams zelf de waarde van Copilot ontdekken.",
-      "topic": 2
+      "topic": 2,
+      "about": "Deze talk geeft concrete werkvormen om teams met Copilot te laten oefenen: gedeelde prompts, workshops en challenges waarin medewerkers zelf agents maken. Ook komt aan bod hoe interne communicatie het gebruik kan ondersteunen.",
+      "speakers": [
+        {
+          "name": "Long Huynh",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s22",
@@ -224,7 +354,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Verken hoe teams het bouwen en onderhouden van software kunnen organiseren.",
-      "topic": 4
+      "topic": 4,
+      "about": "Xebia verkent wat er verandert voor ontwikkelaars, testers en requirements engineers als coding agents delen van de levering overnemen. Het Ace Framework laat zien hoe zo’n ontwikkelproces op het AI-platform van GitHub kan worden ingericht.",
+      "speakers": [
+        {
+          "name": "Marcel de Vries",
+          "org": "Xebia"
+        }
+      ]
     },
     {
       "id": "s23",
@@ -235,7 +372,14 @@ const DATA = {
       "type": "Alternatief",
       "why": "Bespreek hoe je de opbrengst van AI-initiatieven zichtbaar maakt.",
       "topic": 5,
-      "code": "BRK112-AMS"
+      "code": "BRK112-AMS",
+      "about": "Microsoft bespreekt ervaringen met AI in de eigen organisatie en bij klanten. Centraal staat hoe je AI in bestaande werkprocessen opneemt en vervolgens meet of dat voor de betreffende afdeling iets oplevert.",
+      "speakers": [
+        {
+          "name": "Eva D'Onofrio",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s24",
@@ -245,7 +389,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Zoek naar een adoptieaanpak die bruikbaar is voor verschillende afdelingen.",
-      "topic": 2
+      "topic": 2,
+      "about": "Waar begin je bij een Copilot-uitrol? Klantvoorbeelden maken de eerste stappen concreet voor bestuurders, AI-leads, IT-beheerders en medewerkers die collega’s bij de adoptie helpen.",
+      "speakers": [
+        {
+          "name": "Fabio Quadrini",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s25",
@@ -255,7 +406,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 1",
       "type": "Alternatief",
       "why": "Onderzoek hoe een agent informatie uit kennisbronnen terugvindt.",
-      "topic": 3
+      "topic": 3,
+      "about": "Je ziet hoe Foundry IQ kennis ophaalt uit zowel geïndexeerde als externe bronnen. De spreker bespreekt hoe je de kwaliteit van zoekresultaten verbetert en daarbij de toegangsrechten van de gebruiker behoudt.",
+      "speakers": [
+        {
+          "name": "Ali Soliman",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s26",
@@ -265,7 +423,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 1",
       "type": "Alternatief",
       "why": "Vraag welke rollen en afspraken nodig zijn voor een klein expertisecentrum.",
-      "topic": 6
+      "topic": 6,
+      "about": "Een raamwerk voor een AI-expertisecentrum helpt bepalen welke investeringen waarde kunnen opleveren. De sessie gaat over het herkennen van die waardefactoren en het kiezen van prioriteiten voor een centraal team.",
+      "speakers": [
+        {
+          "name": "Rick van den Bosch",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s27",
@@ -275,7 +440,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Verken hoe je het werk van coding agents organiseert.",
-      "topic": 4
+      "topic": 4,
+      "about": "Een demonstratie volgt een GitHub-issue tot aan het werk in de codebase. Je ziet hoe de GitHub Copilot App terugkerende stappen automatiseert en meerdere agents parallel aan wijzigingen laat werken.",
+      "speakers": [
+        {
+          "name": "Karol Muciek",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s28",
@@ -286,7 +458,18 @@ const DATA = {
       "type": "Alternatief",
       "why": "Bespreek hoe applicaties met beheerde gegevensbronnen kunnen werken.",
       "topic": 3,
-      "code": "BRK390-AMS"
+      "code": "BRK390-AMS",
+      "about": "De casus Caldova laat zien hoe versnipperde gegevens kunnen worden samengebracht voor applicaties met agents. De sprekers bespreken de rol van Azure SQL, Cosmos DB, PostgreSQL, Azure Managed Redis en Fabric.",
+      "speakers": [
+        {
+          "name": "Naomi van Bennekom-Verdult",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Rene Bremer",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s29",
@@ -296,7 +479,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Vraag hoe teams een verbetering van een app volgen van melding tot oplossing.",
-      "topic": 4
+      "topic": 4,
+      "about": "Een trage app leidt tot een bugmelding in Azure Boards. Je volgt hoe Copilot code en SQL onderzoekt, een wijziging voorstelt en GitHub Actions de controles uitvoert. Ook komt aan bod wat een database-expert zelf moet beoordelen.",
+      "speakers": [
+        {
+          "name": "Tonie Huizer",
+          "org": "promicro"
+        }
+      ]
     },
     {
       "id": "s30",
@@ -306,7 +496,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 1",
       "type": "Alternatief",
       "why": "Onderzoek welke processtappen je aan een agent kunt toevertrouwen.",
-      "topic": 3
+      "topic": 3,
+      "about": "Wanneer gebruik je een agent, wanneer een vaste workflow en waar moet een mens meekijken? De spreker behandelt die keuzes bij het automatiseren van bedrijfsprocessen in Copilot Studio.",
+      "speakers": [
+        {
+          "name": "Sebastiaan van Gameren",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s31",
@@ -316,7 +513,14 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 1",
       "type": "Alternatief",
       "why": "Verken hoe Cowork aansluit op dagelijkse bedrijfsprocessen.",
-      "topic": 0
+      "topic": 0,
+      "about": "Je ziet hoe Dynamics 365-plug-ins bedrijfsgegevens en acties bereikbaar maken vanuit Copilot Cowork. Voorbeelden komen uit verkoop, dienstverlening, financiën en de dagelijkse bedrijfsvoering.",
+      "speakers": [
+        {
+          "name": "Neeti Bhargava",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "s32",
@@ -327,7 +531,14 @@ const DATA = {
       "type": "Alternatief",
       "why": "Bespreek wie verantwoordelijk blijft voor wijzigingen door coding agents.",
       "topic": 4,
-      "code": "LTG282-AMS"
+      "code": "LTG282-AMS",
+      "about": "Een productiestoring buiten kantooruren vormt de casus. Je volgt hoe de GitHub Copilot App via MCP-koppelingen met Azure, Arc en Log Analytics configuratieverschillen onderzoekt en hoe het herstel kan worden geautomatiseerd.",
+      "speakers": [
+        {
+          "name": "Joran Bergfeld",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "ltg104",
@@ -338,7 +549,18 @@ const DATA = {
       "end": "09:35",
       "loc": "Hall 11, Lightning Talk 1",
       "why": "Verken hoe de overheid vertrouwen en governance meeneemt bij de inzet van AI.",
-      "topic": 0
+      "topic": 0,
+      "about": "Aan de hand van praktijkvoorbeelden bespreekt deze talk hoe overheden AI inzetten voor dienstverlening en besluitvorming. Daarbij komen zowel beveiliging als verantwoord gebruik aan bod.",
+      "speakers": [
+        {
+          "name": "Bojan Blagojevic",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Dennis Janssen",
+          "org": "UWV"
+        }
+      ]
     },
     {
       "id": "key102",
@@ -349,7 +571,23 @@ const DATA = {
       "end": "11:30",
       "loc": "Hall 12, Breakout 1",
       "why": "Volg dezelfde keynote via de officiële livestream in Breakout 1 en neem de ontwikkelingen rond AI en GitHub mee.",
-      "topic": 6
+      "topic": 6,
+      "about": "Deze zaal toont de rechtstreekse uitzending vanaf de Mainstage. De keynote introduceert een raamwerk voor organisaties die hun manier van werken met AI willen veranderen. De sprekers verbinden de mogelijkheden van AI aan de ambities van de mensen die ermee werken.",
+      "speakers": [
+        {
+          "name": "Kyle Daigle",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Joris Schoonis",
+          "org": "Microsoft Netherlands"
+        },
+        {
+          "name": "Dr. Dimitris Koureas",
+          "org": "Naturalis Biodiversity Center"
+        }
+      ],
+      "stream": true
     },
     {
       "id": "key103",
@@ -360,7 +598,23 @@ const DATA = {
       "end": "11:30",
       "loc": "Hall 12, Breakout 2",
       "why": "Volg dezelfde keynote via de officiële livestream in Breakout 2 en neem de ontwikkelingen rond AI en GitHub mee.",
-      "topic": 6
+      "topic": 6,
+      "about": "Deze zaal toont de rechtstreekse uitzending vanaf de Mainstage. De keynote introduceert een raamwerk voor organisaties die hun manier van werken met AI willen veranderen. De sprekers verbinden de mogelijkheden van AI aan de ambities van de mensen die ermee werken.",
+      "speakers": [
+        {
+          "name": "Kyle Daigle",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Joris Schoonis",
+          "org": "Microsoft Netherlands"
+        },
+        {
+          "name": "Dr. Dimitris Koureas",
+          "org": "Naturalis Biodiversity Center"
+        }
+      ],
+      "stream": true
     },
     {
       "id": "key104",
@@ -371,7 +625,23 @@ const DATA = {
       "end": "11:30",
       "loc": "Hall 12, Breakout 3",
       "why": "Volg dezelfde keynote via de officiële livestream in Breakout 3 en neem de ontwikkelingen rond AI en GitHub mee.",
-      "topic": 6
+      "topic": 6,
+      "about": "Deze zaal toont de rechtstreekse uitzending vanaf de Mainstage. De keynote introduceert een raamwerk voor organisaties die hun manier van werken met AI willen veranderen. De sprekers verbinden de mogelijkheden van AI aan de ambities van de mensen die ermee werken.",
+      "speakers": [
+        {
+          "name": "Kyle Daigle",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Joris Schoonis",
+          "org": "Microsoft Netherlands"
+        },
+        {
+          "name": "Dr. Dimitris Koureas",
+          "org": "Naturalis Biodiversity Center"
+        }
+      ],
+      "stream": true
     },
     {
       "id": "brk270",
@@ -382,7 +652,18 @@ const DATA = {
       "end": "13:00",
       "loc": "Hall 12, Breakout 1",
       "why": "Zoek voorbeelden van procesverbetering waarmee je de waarde van AI kunt onderbouwen.",
-      "topic": 5
+      "topic": 5,
+      "about": "De sessie verbindt Dynamics 365, Power Platform en Copilot Studio aan concrete processtappen. Je ziet hoe agents bedrijfsgegevens gebruiken om werk uit te voeren en waar dat tijd of kosten kan besparen.",
+      "speakers": [
+        {
+          "name": "Ruben Overkemping",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Bas van Breda",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "brk024",
@@ -393,7 +674,22 @@ const DATA = {
       "end": "14:05",
       "loc": "Hall 12, Breakout 1",
       "why": "Bespreek hoe procesinformatie agents kan helpen om knelpunten in bedrijfsprocessen te herkennen.",
-      "topic": 2
+      "topic": 2,
+      "about": "Een demonstratie laat zien hoe Celonis procesinformatie toevoegt aan Fabric IQ. Gebruikers stellen via Copilot en Foundry vragen over knelpunten en kosten. Agents kunnen vervolgens met dezelfde procescontext aan de slag.",
+      "speakers": [
+        {
+          "name": "Gabriel Okabayashi",
+          "org": "Celonis"
+        },
+        {
+          "name": "Laurids Lanzendörfer",
+          "org": "Uniper"
+        },
+        {
+          "name": "Robert Daamen",
+          "org": "Uniper SE"
+        }
+      ]
     },
     {
       "id": "ltg030",
@@ -404,7 +700,14 @@ const DATA = {
       "end": "14:35",
       "loc": "Hall 11, Lightning Talk 1",
       "why": "Verdiep je in context, responstijd en API-kosten wanneer je een RAG-toepassing in productie neemt.",
-      "topic": 5
+      "topic": 5,
+      "about": "Wat maakt een RAG-prototype traag of duur zodra het in productie gaat? Elastic en Azure vormen het voorbeeld voor hybride zoeken en het selecteren van relevante context. Je ziet ook hoe je tokenkosten en prestaties zichtbaar maakt.",
+      "speakers": [
+        {
+          "name": "Peter Steenbergen",
+          "org": "Elastic"
+        }
+      ]
     },
     {
       "id": "brk241",
@@ -415,7 +718,14 @@ const DATA = {
       "end": "15:10",
       "loc": "Hall 12, Breakout 1",
       "why": "Onderzoek hoe werkcontext agents relevanter maakt en welke gegevens je daarvoor wilt ontsluiten.",
-      "topic": 3
+      "topic": 3,
+      "about": "Een agent heeft soms kennis nodig van hoe een organisatie werkt. De sessie bespreekt hoe Work IQ informatie over processen, onderlinge relaties en de dagelijkse werkcontext kan toevoegen.",
+      "speakers": [
+        {
+          "name": "Dona Sarkar",
+          "org": "Microsoft"
+        }
+      ]
     },
     {
       "id": "brk002",
@@ -426,7 +736,18 @@ const DATA = {
       "end": "16:15",
       "loc": "Hall 12, Breakout 3",
       "why": "Vergelijk ontwerpkeuzes voor soevereine AI met je vragen over zeggenschap en dataverwerking.",
-      "topic": 0
+      "topic": 0,
+      "about": "De sprekers verkennen ontwerpkeuzes voor soevereine AI, van de cloud tot lokale uitvoering. Ze bespreken onder meer NVIDIA-infrastructuur en Nemotron-modellen in combinatie met Azure, Fabric, Foundry en Foundry Local.",
+      "speakers": [
+        {
+          "name": "Nicolas Savides",
+          "org": "NVIDIA"
+        },
+        {
+          "name": "Shakil Ahmed",
+          "org": "NVIDIA"
+        }
+      ]
     },
     {
       "id": "brk280",
@@ -437,7 +758,14 @@ const DATA = {
       "end": "16:15",
       "loc": "Hall 12, Breakout 1",
       "why": "Ontdek welke stappen bestaande applicaties geschikt kunnen maken voor agents.",
-      "topic": 3
+      "topic": 3,
+      "about": "Je volgt hoe migratie- en moderniseringsagents van Azure Copilot en GitHub Copilot bestaande applicaties inventariseren. Ze brengen code en afhankelijkheden in kaart en helpen upgrades en herstructurering voor te bereiden.",
+      "speakers": [
+        {
+          "name": "Sandra Ahlgrimm",
+          "org": "GitHub/Microsoft"
+        }
+      ]
     }
   ],
   "groups": [
