@@ -34,10 +34,11 @@ function agenda(){
  const resolve=s=>sessionById.get(state.swaps[s.id])||s;
  const extras=sessions.filter(s=>state.selected.includes(s.id)&&!state.swaps[ownerOf(s.id)]);
  const plan=[...extras];
+ const early=extras.find(x=>x.end<itinerary[0].start);
  itinerary.forEach((s,i)=>{
   if(s.type!=='Vrij'){plan.push(resolve(s));return}
   // A break runs between the presentations actually chosen on either side.
-  const start=i?resolve(itinerary[i-1]).end:s.start;
+  const start=i?resolve(itinerary[i-1]).end:(early?.end||s.start);
   const end=i+1<itinerary.length?resolve(itinerary[i+1]).start:s.end;
   let cursor=start;
   for(const x of [...extras].sort((a,b)=>a.start.localeCompare(b.start))){
@@ -52,18 +53,19 @@ function agenda(){
 const loc=s=>s.loc||'Jaarbeurs Utrecht';
 function timing(){
  const stamp=preview?'2026-12-10 '+preview:fmt.format(new Date()),date=stamp.slice(0,10),time=stamp.slice(-5),m=minute(time);
- const before=date<'2026-12-10'||(date==='2026-12-10'&&m<540),after=date>'2026-12-10'||(date==='2026-12-10'&&m>=1020),plan=agenda();
+ const plan=agenda(),start=plan[0].start;
+ const before=date<'2026-12-10'||(date==='2026-12-10'&&time<start),after=date>'2026-12-10'||(date==='2026-12-10'&&m>=1020);
  const active=before||after?[]:plan.filter(s=>s.start<=time&&s.end>time);
  const chosen=active.filter(s=>state.selected.includes(s.id));
  const next=after?[]:plan.filter(s=>s.type!=='Vrij'&&(date<'2026-12-10'||s.start>time));
- return {date,time,m,before,after,active:chosen.length?chosen:active,next:next.filter(s=>s.start===next[0]?.start)};
+ return {date,time,m,start,before,after,active:chosen.length?chosen:active,next:next.filter(s=>s.start===next[0]?.start)};
 }
 function sessionBackground(s){
  if(!s.about)return '';
  const people=s.speakers.map(p=>`<li><strong>${esc(p.name)}</strong>${p.org?' · '+esc(p.org):''}</li>`).join('');
  return `<details class="session-background" data-background="${s.id}"><summary>Inhoud en sprekers</summary><p>${esc(s.about)}</p><b>${s.stream?'Sprekers op de Mainstage':s.speakers.length===1?'Spreker':'Sprekers'}</b><ul>${people}</ul></details>`;
 }
-function altList(items){return items.map(s=>`<div class="item"><small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${sessionBackground(s)}<button data-alt="${s.id}" aria-pressed="${state.selected.includes(s.id)}">${state.selected.includes(s.id)?'Verwijderen uit programma':'Toevoegen aan programma'}</button>${conflict(s)}</div>`).join('')}
+function altList(items){return items.map(s=>`<div class="item"><small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.tip?'<p>'+esc(s.why)+'</p>':''}${sessionBackground(s)}<button data-alt="${s.id}" aria-pressed="${state.selected.includes(s.id)}">${state.selected.includes(s.id)?'Verwijderen uit programma':'Toevoegen aan programma'}</button>${conflict(s)}</div>`).join('')}
 function walkMargin(a,b){
  if(!a.loc||!b.loc||a.loc===b.loc)return 0;
  return a.loc.split(',')[0]===b.loc.split(',')[0]?5:10;
@@ -92,9 +94,9 @@ function choices(s){
 }
 function detail(s){return `<small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.why?`<p>${esc(s.why)}</p><p class="ask"><b>Vraag om te onthouden</b><br>${esc(s.question||groups[s.topic].nl[0])}</p>`:''}${sessionBackground(s)}${choices(s)}`;}
 function today(){
- const t=timing(), progress=t.before?0:t.after?480:t.m-540;
+ const t=timing(), duration=1020-minute(t.start), progress=t.before?0:t.after?duration:t.m-minute(t.start);
  const related=sessions.filter(s=>s.type==='Alternatief'&&!ownerOf(s.id)&&[...t.active,...t.next].some(x=>s.start<x.end&&x.start<s.end));
- return `<section class="hero"><span class="eyebrow">Jaarbeurs Utrecht</span><b class="clock">${t.time}</b><h1>Microsoft Frontier Tour</h1><p>Donderdag 10 december 2026</p>${preview?'<b class="test">Gesimuleerde tijd</b>':''}<progress aria-label="Voortgang congresdag" max="480" value="${progress}"></progress><div class="ends"><span>09:00</span><span>17:00</span></div></section><section class="card"><p class="eyebrow accent">Nu</p>${t.before?'<h2>Voor het congres</h2><p>Om 09:00 staat de koffie klaar. Je kunt je programma alvast bekijken.</p>':t.after?'<h2>De congresdag is afgerond</h2><p>Je programma en notities blijven beschikbaar.</p>':t.active.map(s=>(s.type==='Vrij'?'<p class="muted">Pauze & vrije tijd</p>':'')+detail(s)).join('')}</section>${t.next.length?`<section class="card"><p class="eyebrow accent">Hierna · ${t.next[0].start}</p>${t.next.map(detail).join('')}${t.date==='2026-12-10'?`<small>Begint over ${minute(t.next[0].start)-t.m} minuten.</small>`:''}</section>`:''}${related.length?`<details><summary>Alternatieven rond dit tijdstip</summary>${altList(related)}</details>`:''}<details><summary>Mijn doelen voor de dag</summary><p>Kies wat je wilt meenemen uit de gesprekken.</p>${goals.map((g,i)=>check('g'+i,g)).join('')}</details>`;
+ return `<section class="hero"><span class="eyebrow">Jaarbeurs Utrecht</span><b class="clock">${t.time}</b><h1>Microsoft Frontier Tour</h1><p>Donderdag 10 december 2026</p>${preview?'<b class="test">Gesimuleerde tijd</b>':''}<progress aria-label="Voortgang congresdag" max="${duration}" value="${progress}"></progress><div class="ends"><span>${t.start}</span><span>17:00</span></div></section><section class="card"><p class="eyebrow accent">Nu</p>${t.before?`<h2>Voor je programma</h2><p>De deuren openen om 07:00. Je persoonlijke programma begint om ${t.start}.</p>`:t.after?'<h2>Je persoonlijke programma is afgerond</h2><p>Je programma en notities blijven beschikbaar.</p>':t.active.map(s=>(s.type==='Vrij'?'<p class="muted">Pauze & vrije tijd</p>':'')+detail(s)).join('')}</section>${t.next.length?`<section class="card"><p class="eyebrow accent">Hierna · ${t.next[0].start}</p>${t.next.map(detail).join('')}${t.date==='2026-12-10'?`<small>Begint over ${minute(t.next[0].start)-t.m} minuten.</small>`:''}</section>`:''}${related.length?`<details><summary>Alternatieven rond dit tijdstip</summary>${altList(related)}</details>`:''}<details><summary>Mijn doelen voor de dag</summary><p>Kies wat je wilt meenemen uit de gesprekken.</p>${goals.map((g,i)=>check('g'+i,g)).join('')}</details>`;
 }
 function program(){
  const slots=agenda().map(s=>{
@@ -103,8 +105,8 @@ function program(){
   const remove=state.selected.includes(s.id)&&!state.swaps[ownerOf(s.id)]?`<button data-alt="${s.id}">Verwijderen uit programma</button>`:'';
   return `<article data-slot="${base}" class="card slot ${color}"><details class="session-info"><summary><small>${s.start}–${s.end} · ${s.type}</small>${esc(s.title)}</summary><p>${loc(s)} ${s.code?'· '+s.code:''}</p>${s.why?'<p>'+esc(s.why)+'</p>':''}${s.type!=='Vrij'?conflict(s):''}${remove}</details>${sessionBackground(s)}${choices(s)}</article>`;
  });
- const extras=sessions.filter(s=>s.type==='Alternatief'&&(!ownerOf(s.id)||state.selected.includes(s.id)));
- return `<h1>Programma</h1><p class="muted">Donderdag 10 december · 09:00–17:00</p><div class="timeline">${slots.join('')}</div><details id="alternatives"><summary>Overige alternatieve sessies</summary>${altList(extras)}</details>`;
+ const extras=sessions.filter(s=>s.type==='Alternatief'&&!s.tip&&(!ownerOf(s.id)||state.selected.includes(s.id)));
+ return `<h1>Programma</h1><p class="muted">Congres 07:00–17:15 · Jouw route ${agenda()[0].start}–17:00</p><details id="tips"><summary>Twee optionele tips</summary>${altList(sessions.filter(s=>s.tip))}</details><div class="timeline">${slots.join('')}</div><details id="alternatives"><summary>Overige alternatieve sessies</summary>${altList(extras)}</details>`;
 }
 function check(id,label){return `<label><input type="checkbox" data-check="${id}" ${state.checks[id]?'checked':''}>${esc(label)}</label>`;}
 function annotation(id,label){return `<div class="item">${check(id,label)}<label>Notitie<textarea data-comment="${id}">${esc(state.comments[id])}</textarea></label></div>`;}

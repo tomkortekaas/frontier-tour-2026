@@ -766,6 +766,44 @@ const DATA = {
           "org": "GitHub/Microsoft"
         }
       ]
+    },
+    {
+      "id": "ltg014",
+      "title": "Move beyond AI hype to deliver real business impact",
+      "type": "Alternatief",
+      "tip": true,
+      "start": "08:40",
+      "end": "08:55",
+      "loc": "Hall 11, Lightning Talk 2",
+      "code": "LTG014-AMS",
+      "why": "Een vroege talk over meetbare AI-waarde, in dezelfde zaal als Sovereign Cloud.",
+      "about": "SoftwareOne bespreekt hoe organisaties van AI-assistenten naar agents gaan. Praktijkvoorbeelden laten zien welke rol governance en menselijk toezicht spelen bij het realiseren van meetbare waarde.",
+      "topic": 5,
+      "speakers": [
+        {
+          "name": "Rick Lagerweij",
+          "org": "SoftwareOne Netherlands B.V."
+        }
+      ]
+    },
+    {
+      "id": "ltg281",
+      "title": "Microsoft Virtual Datacenter Tour",
+      "type": "Alternatief",
+      "tip": true,
+      "start": "16:20",
+      "end": "16:35",
+      "loc": "Hall 11, Lightning Talk 2",
+      "code": "LTG281-AMS",
+      "why": "Na Autopilot heb je vijf minuten voor de overstap van Hall 12 naar Hall 11. Rayfin begint daarna in dezelfde zaal.",
+      "about": "Deze virtuele rondleiding verkent hoe Microsoft datacenters inzet voor groeiend AI-gebruik. Onderwerpen zijn duurzaamheid, datalocatie, compliance en de continuïteit van clouddiensten.",
+      "topic": 0,
+      "speakers": [
+        {
+          "name": "Rene Groot",
+          "org": "Microsoft Innovation HUB"
+        }
+      ]
     }
   ],
   "groups": [
