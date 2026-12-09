@@ -160,7 +160,8 @@ const DATA = {
       "loc": "Hall 12, Breakout 3",
       "type": "Alternatief",
       "why": "Bespreek hoe je agents evalueert en verbetert tijdens de ontwikkeling.",
-      "topic": 3
+      "topic": 3,
+      "code": "BRK330-AMS"
     },
     {
       "id": "s17",
@@ -170,7 +171,8 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 2",
       "type": "Alternatief",
       "why": "Vraag hoe teams de gebruikerservaring van een AI-gesprek meten.",
-      "topic": 2
+      "topic": 2,
+      "code": "LTG81-AMS"
     },
     {
       "id": "s18",
@@ -186,21 +188,23 @@ const DATA = {
       "id": "s19",
       "start": "13:20",
       "end": "14:05",
-      "title": "Securing the Frontier",
+      "title": "Securing the Frontier: Defense in the Age of Agentic AI",
       "loc": "Hall 12, Breakout 2",
       "type": "Alternatief",
       "why": "Bespreek welke beveiligingsmaatregelen passen bij een groeiend AI-landschap.",
-      "topic": 1
+      "topic": 1,
+      "code": "BRK250-AMS"
     },
     {
       "id": "s20",
       "start": "13:20",
       "end": "14:05",
-      "title": "Your Frontier Transformation Roadmap",
+      "title": "Your Frontier Transformation Roadmap: From AI Strategy to Execution",
       "loc": "Hall 12, Mainstage",
       "type": "Alternatief",
       "why": "Onderzoek hoe je AI-initiatieven vertaalt naar een uitvoerbaar jaarplan.",
-      "topic": 6
+      "topic": 6,
+      "code": "BRK110-AMS"
     },
     {
       "id": "s21",
@@ -230,7 +234,8 @@ const DATA = {
       "loc": "Hall 12, Mainstage",
       "type": "Alternatief",
       "why": "Bespreek hoe je de opbrengst van AI-initiatieven zichtbaar maakt.",
-      "topic": 5
+      "topic": 5,
+      "code": "BRK112-AMS"
     },
     {
       "id": "s24",
@@ -280,7 +285,8 @@ const DATA = {
       "loc": "Hall 12, Breakout 2",
       "type": "Alternatief",
       "why": "Bespreek hoe applicaties met beheerde gegevensbronnen kunnen werken.",
-      "topic": 3
+      "topic": 3,
+      "code": "BRK390-AMS"
     },
     {
       "id": "s29",
@@ -320,7 +326,118 @@ const DATA = {
       "loc": "Hall 11, Lightning Talk 1",
       "type": "Alternatief",
       "why": "Bespreek wie verantwoordelijk blijft voor wijzigingen door coding agents.",
-      "topic": 4
+      "topic": 4,
+      "code": "LTG282-AMS"
+    },
+    {
+      "id": "ltg104",
+      "type": "Alternatief",
+      "title": "The future of government, built on trusted AI",
+      "code": "LTG104-AMS",
+      "start": "09:20",
+      "end": "09:35",
+      "loc": "Hall 11, Lightning Talk 1",
+      "why": "Verken hoe de overheid vertrouwen en governance meeneemt bij de inzet van AI.",
+      "topic": 0
+    },
+    {
+      "id": "key102",
+      "type": "Alternatief",
+      "title": "Frontier Transformation-Keynote Livestream Overflow",
+      "code": "KEY102-AMS",
+      "start": "10:00",
+      "end": "11:30",
+      "loc": "Hall 12, Breakout 1",
+      "why": "Volg dezelfde keynote via de officiële livestream in Breakout 1 en neem de ontwikkelingen rond AI en GitHub mee.",
+      "topic": 6
+    },
+    {
+      "id": "key103",
+      "type": "Alternatief",
+      "title": "Frontier Transformation-Keynote Livestream Overflow 2",
+      "code": "KEY103-AMS",
+      "start": "10:00",
+      "end": "11:30",
+      "loc": "Hall 12, Breakout 2",
+      "why": "Volg dezelfde keynote via de officiële livestream in Breakout 2 en neem de ontwikkelingen rond AI en GitHub mee.",
+      "topic": 6
+    },
+    {
+      "id": "key104",
+      "type": "Alternatief",
+      "title": "Frontier Transformation-Keynote Livestream Overflow 3",
+      "code": "KEY104-AMS",
+      "start": "10:00",
+      "end": "11:30",
+      "loc": "Hall 12, Breakout 3",
+      "why": "Volg dezelfde keynote via de officiële livestream in Breakout 3 en neem de ontwikkelingen rond AI en GitHub mee.",
+      "topic": 6
+    },
+    {
+      "id": "brk270",
+      "type": "Alternatief",
+      "title": "Transform business processes with AI",
+      "code": "BRK270-AMS",
+      "start": "12:15",
+      "end": "13:00",
+      "loc": "Hall 12, Breakout 1",
+      "why": "Zoek voorbeelden van procesverbetering waarmee je de waarde van AI kunt onderbouwen.",
+      "topic": 5
+    },
+    {
+      "id": "brk024",
+      "type": "Alternatief",
+      "title": "Power the next frontier of AI with Celonis Process IQ and Microsoft",
+      "code": "BRK024-AMS",
+      "start": "13:20",
+      "end": "14:05",
+      "loc": "Hall 12, Breakout 1",
+      "why": "Bespreek hoe procesinformatie agents kan helpen om knelpunten in bedrijfsprocessen te herkennen.",
+      "topic": 2
+    },
+    {
+      "id": "ltg030",
+      "type": "Alternatief",
+      "title": "RAG at its limits: How to tackle context, latency, and costs",
+      "code": "LTG030-AMS",
+      "start": "14:20",
+      "end": "14:35",
+      "loc": "Hall 11, Lightning Talk 1",
+      "why": "Verdiep je in context, responstijd en API-kosten wanneer je een RAG-toepassing in productie neemt.",
+      "topic": 5
+    },
+    {
+      "id": "brk241",
+      "type": "Alternatief",
+      "title": "Building Smarter Agents with Work IQ",
+      "code": "BRK241-AMS",
+      "start": "14:25",
+      "end": "15:10",
+      "loc": "Hall 12, Breakout 1",
+      "why": "Onderzoek hoe werkcontext agents relevanter maakt en welke gegevens je daarvoor wilt ontsluiten.",
+      "topic": 3
+    },
+    {
+      "id": "brk002",
+      "type": "Alternatief",
+      "title": "Build secure, sovereign AI with NVIDIA and Microsoft",
+      "code": "BRK002-AMS",
+      "start": "15:30",
+      "end": "16:15",
+      "loc": "Hall 12, Breakout 3",
+      "why": "Vergelijk ontwerpkeuzes voor soevereine AI met je vragen over zeggenschap en dataverwerking.",
+      "topic": 0
+    },
+    {
+      "id": "brk280",
+      "type": "Alternatief",
+      "title": "From legacy to AI-ready with agentic modernization on Azure",
+      "code": "BRK280-AMS",
+      "start": "15:30",
+      "end": "16:15",
+      "loc": "Hall 12, Breakout 1",
+      "why": "Ontdek welke stappen bestaande applicaties geschikt kunnen maken voor agents.",
+      "topic": 3
     }
   ],
   "groups": [
@@ -551,5 +668,38 @@ const DATA = {
     "Inzicht in Agent 365.",
     "Aanpak voor AI Value & Cost Optimization.",
     "Relevante contacten en ondersteuning van Microsoft."
-  ]
+  ],
+  "fallbacks": {
+    "s1": [
+      "ltg104"
+    ],
+    "s3": [
+      "key102",
+      "key103",
+      "key104"
+    ],
+    "s5": [
+      "s16",
+      "s17",
+      "brk270"
+    ],
+    "s7": [
+      "s19",
+      "s20",
+      "brk024"
+    ],
+    "s9": [
+      "ltg030",
+      "brk241",
+      "s23"
+    ],
+    "s11": [
+      "s28",
+      "brk002",
+      "brk280"
+    ],
+    "s13": [
+      "s32"
+    ]
+  }
 };

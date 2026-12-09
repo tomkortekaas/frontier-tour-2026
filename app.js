@@ -3,7 +3,7 @@ const {sessions,groups,features,goals}=DATA;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='frontier-utrecht-2026-v1';
-const defaults=()=>({version:1,lang:'nl',selected:[],checks:{},comments:{},notes:[]});
+const defaults=()=>({version:1,lang:'nl',selected:[],swaps:{},checks:{},comments:{},notes:[]});
 let state=defaults(), storageError=false;
 try { const raw=localStorage.getItem(key); if(raw)state=validate(JSON.parse(raw)); } catch { storageError=true; }
 function validate(v){
@@ -14,6 +14,9 @@ function validate(v){
  }
  const fields=['id','title','body','session','subject','type','priority','date'];
  if(!v.notes.every(n=>plain(n)&&fields.every(f=>typeof n[f]==='string')&&/^[\w-]+$/.test(n.id)&&Number.isFinite(Date.parse(n.date)))||new Set(v.notes.map(n=>n.id)).size!==v.notes.length)throw Error();
+ const swaps=v.swaps??{};
+ if(!plain(swaps)||!Object.entries(swaps).every(([base,id])=>Object.hasOwn(DATA.fallbacks,base)&&(base===id||DATA.fallbacks[base].includes(id))))throw Error();
+ v={...v,swaps};
  return Object.fromEntries(Object.keys(defaults()).map(k=>[k,v[k]]));
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{say('Opslaan mislukt. Exporteer je gegevens als back-up.');return false}}
@@ -24,7 +27,28 @@ const paths=['<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0
 let tab=0,edit=null,search='',filter='Alle typen',preview=null;
 const minute=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
 const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const agenda=()=>sessions.filter(s=>s.type!=='Alternatief'||state.selected.includes(s.id)).sort((a,b)=>a.start.localeCompare(b.start));
+const sessionById=new Map(sessions.map(s=>[s.id,s]));
+const itinerary=sessions.filter(s=>s.type!=='Alternatief');
+const ownerOf=id=>Object.keys(DATA.fallbacks).find(base=>DATA.fallbacks[base].includes(id));
+function agenda(){
+ const resolve=s=>sessionById.get(state.swaps[s.id])||s;
+ const extras=sessions.filter(s=>state.selected.includes(s.id)&&!state.swaps[ownerOf(s.id)]);
+ const plan=[...extras];
+ itinerary.forEach((s,i)=>{
+  if(s.type!=='Vrij'){plan.push(resolve(s));return}
+  // A break runs between the presentations actually chosen on either side.
+  const start=i?resolve(itinerary[i-1]).end:s.start;
+  const end=i+1<itinerary.length?resolve(itinerary[i+1]).start:s.end;
+  let cursor=start;
+  for(const x of [...extras].sort((a,b)=>a.start.localeCompare(b.start))){
+   if(x.end<=cursor||x.start>=end)continue;
+   if(cursor<x.start)plan.push({...s,start:cursor,end:x.start});
+   cursor=x.end;
+  }
+  if(cursor<end)plan.push({...s,start:cursor,end});
+ });
+ return plan.sort((a,b)=>a.start.localeCompare(b.start));
+}
 const loc=s=>s.loc||'Jaarbeurs Utrecht';
 function timing(){
  const stamp=preview?'2026-12-10 '+preview:fmt.format(new Date()),date=stamp.slice(0,10),time=stamp.slice(-5),m=minute(time);
@@ -35,20 +59,48 @@ function timing(){
  return {date,time,m,before,after,active:chosen.length?chosen:active,next:next.filter(s=>s.start===next[0]?.start)};
 }
 function altList(items){return items.map(s=>`<div class="item"><small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3><button data-alt="${s.id}" aria-pressed="${state.selected.includes(s.id)}">${state.selected.includes(s.id)?'Verwijderen uit programma':'Toevoegen aan programma'}</button>${conflict(s)}</div>`).join('')}
-function conflict(s){
- const issues=agenda().filter(x=>x.id!==s.id&&x.type!=='Vrij').flatMap(x=>{
- if(s.start<x.end&&x.start<s.end)return ['Overlap met '+x.title];
- const gap=Math.max(minute(x.start)-minute(s.end),minute(s.start)-minute(x.end));
- return gap>=0&&gap<10&&s.loc&&x.loc&&s.loc!==x.loc?[`Zaalwisseling van ${gap} min bij ${x.title}`]:[];
- });return issues.map(x=>`<p class="warn">${esc(x)}</p>`).join('');
+function walkMargin(a,b){
+ if(!a.loc||!b.loc||a.loc===b.loc)return 0;
+ return a.loc.split(',')[0]===b.loc.split(',')[0]?5:10;
 }
-function detail(s){return `<small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.why?`<p>${esc(s.why)}</p><p class="ask"><b>Vraag om te onthouden</b><br>${esc(s.question||groups[s.topic].nl[0])}</p>`:''}`;}
+function conflict(s,base){
+ const issues=agenda().filter(x=>x.type!=='Vrij'&&x.id!==s.id&&(!base||(x.id!==base&&ownerOf(x.id)!==base))).flatMap(x=>{
+  if(s.start<x.end&&x.start<s.end)return ['Overlap met '+x.title+' ('+x.start+'–'+x.end+').'];
+  const gap=Math.max(minute(x.start)-minute(s.end),minute(s.start)-minute(x.end));
+  const walk=walkMargin(s,x);
+  return gap<walk?[`Zaalwisseling van ${gap} min bij ${x.title} · reken op circa ${walk} min lopen.`]:[];
+ });
+ return issues.map(x=>`<p class="warn">${esc(x)}</p>`).join('');
+}
+function choices(s){
+ const base=DATA.fallbacks[s.id]?s.id:ownerOf(s.id);
+ if(!base)return '';
+ const original=sessionById.get(base),current=sessionById.get(state.swaps[base])||original;
+ const cards=DATA.fallbacks[base].map(id=>{
+  const alt=sessionById.get(id),walk=walkMargin(current,alt);
+  const delay=minute(alt.start)-minute(current.start);
+  const tight=walk>0&&delay<walk?' Vertrek vóór de start van je geplande sessie om op tijd te zijn.':'';
+  return `<div class="item"><small>${alt.start}–${alt.end} · ${esc(alt.loc)} · ${esc(alt.code)}</small><h3>${esc(alt.title)}</h3><p>${esc(alt.why)}</p>${walk?`<p class="muted">Vanaf ${esc(current.loc)} · circa ${walk} min lopen.${tight}</p>`:''}${conflict(alt,base)}${current.id===id?'<small>In je programma</small>':`<button data-base="${base}" data-follow="${id}">Volg deze sessie</button>`}</div>`;
+ }).join('');
+ const restore=current.id!==base?`<div class="item"><p>Oorspronkelijk · ${esc(original.title)}</p>${conflict(original,base)}<button data-base="${base}" data-follow="${base}">Terug naar oorspronkelijke sessie</button></div>`:'';
+ return `<details data-choices="${base}"><summary>Vol? Bekijk alternatieven</summary>${cards}${restore}</details>`;
+}
+function detail(s){return `<small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.why?`<p>${esc(s.why)}</p><p class="ask"><b>Vraag om te onthouden</b><br>${esc(s.question||groups[s.topic].nl[0])}</p>`:''}${choices(s)}`;}
 function today(){
  const t=timing(), progress=t.before?0:t.after?480:t.m-540;
- const related=sessions.filter(s=>s.type==='Alternatief'&&[...t.active,...t.next].some(x=>s.start<x.end&&x.start<s.end));
+ const related=sessions.filter(s=>s.type==='Alternatief'&&!ownerOf(s.id)&&[...t.active,...t.next].some(x=>s.start<x.end&&x.start<s.end));
  return `<section class="hero"><span class="eyebrow">Jaarbeurs Utrecht</span><b class="clock">${t.time}</b><h1>Microsoft Frontier Tour</h1><p>Donderdag 10 december 2026</p>${preview?'<b class="test">Gesimuleerde tijd</b>':''}<progress aria-label="Voortgang congresdag" max="480" value="${progress}"></progress><div class="ends"><span>09:00</span><span>17:00</span></div></section><section class="card"><p class="eyebrow accent">Nu</p>${t.before?'<h2>Voor het congres</h2><p>Om 09:00 staat de koffie klaar. Je kunt je programma alvast bekijken.</p>':t.after?'<h2>De congresdag is afgerond</h2><p>Je programma en notities blijven beschikbaar.</p>':t.active.map(s=>(s.type==='Vrij'?'<p class="muted">Pauze & vrije tijd</p>':'')+detail(s)).join('')}</section>${t.next.length?`<section class="card"><p class="eyebrow accent">Hierna · ${t.next[0].start}</p>${t.next.map(detail).join('')}${t.date==='2026-12-10'?`<small>Begint over ${minute(t.next[0].start)-t.m} minuten.</small>`:''}</section>`:''}${related.length?`<details><summary>Alternatieven rond dit tijdstip</summary>${altList(related)}</details>`:''}<details><summary>Mijn doelen voor de dag</summary><p>Kies wat je wilt meenemen uit de gesprekken.</p>${goals.map((g,i)=>check('g'+i,g)).join('')}</details>`;
 }
-function program(){return `<h1>Programma</h1><p class="muted">Donderdag 10 december · 09:00–17:00</p><div class="timeline">${agenda().map(s=>`<details class="slot ${s.type==='Vrij'?'free':s.type==='Hoofdsessie'?'':'optional'}"><summary><small>${s.start}–${s.end} · ${s.type}</small>${esc(s.title)}</summary><p>${loc(s)} ${s.code?'· '+s.code:''}</p>${s.why?'<p>'+esc(s.why)+'</p>':''}${s.type!=='Vrij'?conflict(s):''}${s.type==='Alternatief'?`<button data-alt="${s.id}">Verwijderen uit programma</button>`:''}</details>`).join('')}</div><details id="alternatives"><summary>Alternatieve sessies (18)</summary>${altList(sessions.filter(s=>s.type==='Alternatief'))}</details>`;}
+function program(){
+ const slots=agenda().map(s=>{
+  const base=ownerOf(s.id)||s.id;
+  const color=s.type==='Vrij'?'free':s.type==='Hoofdsessie'?'':'optional';
+  const remove=state.selected.includes(s.id)&&!state.swaps[ownerOf(s.id)]?`<button data-alt="${s.id}">Verwijderen uit programma</button>`:'';
+  return `<article data-slot="${base}" class="card slot ${color}"><details class="session-info"><summary><small>${s.start}–${s.end} · ${s.type}</small>${esc(s.title)}</summary><p>${loc(s)} ${s.code?'· '+s.code:''}</p>${s.why?'<p>'+esc(s.why)+'</p>':''}${s.type!=='Vrij'?conflict(s):''}${remove}</details>${choices(s)}</article>`;
+ });
+ const extras=sessions.filter(s=>s.type==='Alternatief'&&(!ownerOf(s.id)||state.selected.includes(s.id)));
+ return `<h1>Programma</h1><p class="muted">Donderdag 10 december · 09:00–17:00</p><div class="timeline">${slots.join('')}</div><details id="alternatives"><summary>Overige alternatieve sessies</summary>${altList(extras)}</details>`;
+}
 function check(id,label){return `<label><input type="checkbox" data-check="${id}" ${state.checks[id]?'checked':''}>${esc(label)}</label>`;}
 function annotation(id,label){return `<div class="item">${check(id,label)}<label>Notitie<textarea data-comment="${id}">${esc(state.comments[id])}</textarea></label></div>`;}
 function questions(){return `<h1>Vragen</h1><p class="muted">Gespreksvragen voor de experts.</p><button id="lang">${state.lang==='nl'?'English':'Nederlands'}</button>${groups.map((g,i)=>`<details><summary><small>${g.name}</small>${esc(g[state.lang][0])}</summary>${g[state.lang].map((q,j)=>annotation(`q${i}-${j}`,j?q:state.lang==='nl'?'Hoofdvraag besproken':'Main question discussed')).join('')}</details>`).join('')}`;}
@@ -79,6 +131,16 @@ $('nav').innerHTML=labels.map((n,i)=>`<button data-tab="${i}"><svg aria-hidden="
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);edit=null;render();scrollTo(0,0);return}
+ if(b.hasAttribute('data-follow')){
+  const {base,follow}=b.dataset;
+  if(follow===base&&!state.selected.some(id=>ownerOf(id)===base))delete state.swaps[base];
+  else state.swaps[base]=follow;
+  const ok=save();render();
+  const summary=document.querySelector(`[data-choices="${base}"] summary`);
+  if(summary)summary.focus({preventScroll:true});
+  if(ok)say(follow===base?'Oorspronkelijke sessie hersteld.':'Je programma is bijgewerkt.');
+  return;
+ }
  if(b.hasAttribute('data-alt')){
   const id=b.dataset.alt,added=!state.selected.includes(id),container=b.closest('details'),was=container?.open;
   state.selected=added?[...state.selected,id]:state.selected.filter(x=>x!==id);save();render();
@@ -112,5 +174,5 @@ document.addEventListener('change',async e=>{
 });
 $('#time').disabled=true;render();if(storageError)say('Lokale gegevens konden niet worden gelezen.');
 let previous=timing().time;
-setInterval(()=>{const t=timing().time;if(t!==previous&&tab===0){const open=[...document.querySelectorAll('main details')].filter(d=>d.open).map(d=>d.querySelector('summary').textContent);render();document.querySelectorAll('main details').forEach(d=>d.open=open.includes(d.querySelector('summary').textContent))}previous=t},1000);
+setInterval(()=>{const t=timing().time;if(t!==previous&&tab===0){const open=[...document.querySelectorAll('main details')].filter(d=>d.open).map(d=>d.dataset.choices||d.querySelector('summary').textContent);render();document.querySelectorAll('main details').forEach(d=>d.open=open.includes(d.dataset.choices||d.querySelector('summary').textContent))}previous=t},1000);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#offline').textContent='Offline beschikbaar op dit apparaat.').catch(()=>$('#offline').textContent='Offline-opslag is niet beschikbaar.')}
