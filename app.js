@@ -42,7 +42,7 @@ function conflict(s){
  return gap>=0&&gap<10&&s.loc&&x.loc&&s.loc!==x.loc?[`Zaalwisseling van ${gap} min bij ${x.title}`]:[];
  });return issues.map(x=>`<p class="warn">${esc(x)}</p>`).join('');
 }
-function detail(s){return `<small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.why?`<p>${esc(s.why)}</p><p class="ask"><b>Vraag om te onthouden</b><br>${esc(groups[s.topic].nl[0])}</p>`:''}`;}
+function detail(s){return `<small>${s.start}–${s.end} · ${loc(s)}</small><h3>${esc(s.title)}</h3>${s.why?`<p>${esc(s.why)}</p><p class="ask"><b>Vraag om te onthouden</b><br>${esc(s.question||groups[s.topic].nl[0])}</p>`:''}`;}
 function today(){
  const t=timing(), progress=t.before?0:t.after?480:t.m-540;
  const related=sessions.filter(s=>s.type==='Alternatief'&&[...t.active,...t.next].some(x=>s.start<x.end&&x.start<s.end));
@@ -52,7 +52,7 @@ function program(){return `<h1>Programma</h1><p class="muted">Donderdag 10 decem
 function check(id,label){return `<label><input type="checkbox" data-check="${id}" ${state.checks[id]?'checked':''}>${esc(label)}</label>`;}
 function annotation(id,label){return `<div class="item">${check(id,label)}<label>Notitie<textarea data-comment="${id}">${esc(state.comments[id])}</textarea></label></div>`;}
 function questions(){return `<h1>Vragen</h1><p class="muted">Gespreksvragen voor de experts.</p><button id="lang">${state.lang==='nl'?'English':'Nederlands'}</button>${groups.map((g,i)=>`<details><summary><small>${g.name}</small>${esc(g[state.lang][0])}</summary>${g[state.lang].map((q,j)=>annotation(`q${i}-${j}`,j?q:state.lang==='nl'?'Hoofdvraag besproken':'Main question discussed')).join('')}</details>`).join('')}`;}
-function catalog(){return `<h1>Features</h1><p class="muted">Onderwerpen om te verkennen met de experts.</p><div class="grid">${features.map(([name,desc],i)=>`<details><summary>${esc(name)}</summary><p>Onderzoek hoe ${esc(desc.charAt(0).toLowerCase()+desc.slice(1))} in de praktijk werkt.</p>${annotation('f'+i,'Besproken')}</details>`).join('')}</div>`;}
+function catalog(){return `<h1>Features</h1><p class="muted">Onderwerpen om te verkennen met de experts.</p><div class="grid">${features.map(([name,desc],i)=>`<details><summary>${esc(name)}</summary><p>Te verkennen: ${esc(desc)}.</p>${annotation('f'+i,'Besproken')}</details>`).join('')}</div>`;}
 const types=['Inzicht','Actie','Vraag','Contactpersoon','Idee'],priorities=['Normaal','Hoog','Laag'];
 const options=(items,value)=>items.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('');
 const sessionName=id=>sessions.find(s=>s.id===id)?.title||'Losse notitie';

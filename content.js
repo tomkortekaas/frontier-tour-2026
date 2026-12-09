@@ -55,7 +55,8 @@ const DATA = {
       "type": "Hoofdsessie",
       "code": "BRK126",
       "why": "Agent 365, observability, governance, security, kostenbeheersing en het maximaliseren van AI-waarde.",
-      "topic": 5
+      "topic": 5,
+      "question": "Kunnen we AI-kosten per model, agent en afdeling inzichtelijk maken?"
     },
     {
       "id": "s6",
@@ -147,7 +148,9 @@ const DATA = {
       "end": "12:15",
       "title": "Fabric IQ: From rows to reliable answers",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Ontdek hoe semantische relaties kunnen bijdragen aan betrouwbare antwoorden uit bedrijfsdata.",
+      "topic": 3
     },
     {
       "id": "s16",
@@ -155,7 +158,9 @@ const DATA = {
       "end": "13:00",
       "title": "Optimize agents with Microsoft Foundry & GitHub Copilot",
       "loc": "Hall 12, Breakout 3",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Bespreek hoe je agents evalueert en verbetert tijdens de ontwikkeling.",
+      "topic": 3
     },
     {
       "id": "s17",
@@ -163,7 +168,9 @@ const DATA = {
       "end": "12:35",
       "title": "Measuring real User Experience in Conversational AI",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Vraag hoe teams de gebruikerservaring van een AI-gesprek meten.",
+      "topic": 2
     },
     {
       "id": "s18",
@@ -171,7 +178,9 @@ const DATA = {
       "end": "13:15",
       "title": "Rabobank: From AI Chatbot to Agentic Financial Assistant",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Verken de stap van chatbot naar financiële assistent aan de hand van een praktijkvoorbeeld.",
+      "topic": 6
     },
     {
       "id": "s19",
@@ -179,7 +188,9 @@ const DATA = {
       "end": "14:05",
       "title": "Securing the Frontier",
       "loc": "Hall 12, Breakout 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Bespreek welke beveiligingsmaatregelen passen bij een groeiend AI-landschap.",
+      "topic": 1
     },
     {
       "id": "s20",
@@ -187,7 +198,9 @@ const DATA = {
       "end": "14:05",
       "title": "Your Frontier Transformation Roadmap",
       "loc": "Hall 12, Mainstage",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Onderzoek hoe je AI-initiatieven vertaalt naar een uitvoerbaar jaarplan.",
+      "topic": 6
     },
     {
       "id": "s21",
@@ -195,7 +208,9 @@ const DATA = {
       "end": "13:55",
       "title": "Show, Don't Tell: Helping Teams Discover the Value of Copilot",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Verzamel voorbeelden waarmee teams zelf de waarde van Copilot ontdekken.",
+      "topic": 2
     },
     {
       "id": "s22",
@@ -203,7 +218,9 @@ const DATA = {
       "end": "14:15",
       "title": "Xebia: Stop writing code and start building the factory",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Verken hoe teams het bouwen en onderhouden van software kunnen organiseren.",
+      "topic": 4
     },
     {
       "id": "s23",
@@ -211,7 +228,9 @@ const DATA = {
       "end": "15:10",
       "title": "Turning AI into Outcomes",
       "loc": "Hall 12, Mainstage",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Bespreek hoe je de opbrengst van AI-initiatieven zichtbaar maakt.",
+      "topic": 5
     },
     {
       "id": "s24",
@@ -219,7 +238,9 @@ const DATA = {
       "end": "14:55",
       "title": "The Copilot Adoption Playbook",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Zoek naar een adoptieaanpak die bruikbaar is voor verschillende afdelingen.",
+      "topic": 2
     },
     {
       "id": "s25",
@@ -227,7 +248,9 @@ const DATA = {
       "end": "15:15",
       "title": "Knowledge retrieval for AI agents with Foundry IQ",
       "loc": "Hall 11, Lightning Talk 1",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Onderzoek hoe een agent informatie uit kennisbronnen terugvindt.",
+      "topic": 3
     },
     {
       "id": "s26",
@@ -235,7 +258,9 @@ const DATA = {
       "end": "15:35",
       "title": "Accelerate AI Value with Frontier Center of Excellence",
       "loc": "Hall 11, Lightning Talk 1",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Vraag welke rollen en afspraken nodig zijn voor een klein expertisecentrum.",
+      "topic": 6
     },
     {
       "id": "s27",
@@ -243,7 +268,9 @@ const DATA = {
       "end": "15:35",
       "title": "GitHub Copilot App: enabling agentic workflow",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Verken hoe je het werk van coding agents organiseert.",
+      "topic": 4
     },
     {
       "id": "s28",
@@ -251,7 +278,9 @@ const DATA = {
       "end": "16:15",
       "title": "Building AI applications with Microsoft Databases and Fabric",
       "loc": "Hall 12, Breakout 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Bespreek hoe applicaties met beheerde gegevensbronnen kunnen werken.",
+      "topic": 3
     },
     {
       "id": "s29",
@@ -259,7 +288,9 @@ const DATA = {
       "end": "15:55",
       "title": "From Slow Custom App to SQL Fix with Copilot and Azure Board",
       "loc": "Hall 11, Lightning Talk 2",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Vraag hoe teams een verbetering van een app volgen van melding tot oplossing.",
+      "topic": 4
     },
     {
       "id": "s30",
@@ -267,7 +298,9 @@ const DATA = {
       "end": "16:15",
       "title": "Automating Business Processes with Copilot Studio",
       "loc": "Hall 11, Lightning Talk 1",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Onderzoek welke processtappen je aan een agent kunt toevertrouwen.",
+      "topic": 3
     },
     {
       "id": "s31",
@@ -275,7 +308,9 @@ const DATA = {
       "end": "16:35",
       "title": "Dynamics 365 in your flow of work with Copilot Cowork",
       "loc": "Hall 11, Lightning Talk 1",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Verken hoe Cowork aansluit op dagelijkse bedrijfsprocessen.",
+      "topic": 0
     },
     {
       "id": "s32",
@@ -283,7 +318,9 @@ const DATA = {
       "end": "16:55",
       "title": "Agentic Ops with GitHub Copilot App",
       "loc": "Hall 11, Lightning Talk 1",
-      "type": "Alternatief"
+      "type": "Alternatief",
+      "why": "Bespreek wie verantwoordelijk blijft voor wijzigingen door coding agents.",
+      "topic": 4
     }
   ],
   "groups": [

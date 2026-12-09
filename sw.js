@@ -1,5 +1,5 @@
 const prefix='frontier-tour-utrecht-';
-const cacheName=prefix+'2026-12-09.1';
+const cacheName=prefix+'2026-12-09.2';
 const assets=['./','./index.html','./style.css','./content.js','./app.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
